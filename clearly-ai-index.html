@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>CLEARLY AI — Understand Anything. Take Action.</title>
+<meta name="description" content="CLEARLY AI helps you understand documents, job posts and foreign languages — and turn them into clear next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef2f9; --ink:#0b1226; --muted:#55627d;
+  --line:#dde4f0; --navy:#0b1226; --navy2:#131f42; --teal:#00b39b; --teal-d:#007a69;
+  --amber:#ffb020; --violet:#6c5ce7; --red:#d64545; --chip:#e6f7f3;
+  --shadow:0 18px 45px rgba(11,18,38,.12); --radius:20px;
+}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#070c1a;--surface:#0e1730;--surface2:#131f42;--ink:#eef2ff;--muted:#a7b3cf;--line:#22315c;--chip:#0d2e2a;--shadow:0 18px 45px rgba(0,0,0,.45)}}
+html[data-theme="dark"]{--bg:#070c1a;--surface:#0e1730;--surface2:#131f42;--ink:#eef2ff;--muted:#a7b3cf;--line:#22315c;--chip:#0d2e2a;--shadow:0 18px 45px rgba(0,0,0,.45)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Sora",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+[dir="ltr"] body{font-family:"Sora","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;min-height:48px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#04231d;box-shadow:0 10px 24px rgba(0,179,155,.35)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-dark{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .btn-dark{background:#fff;color:var(--navy)}}
+html[data-theme="dark"] .btn-dark{background:#fff;color:var(--navy)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.04em;font-size:1.15rem;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center;color:#fff;font-size:1.15rem;flex:none}
+.logo span em{font-style:normal;color:var(--teal-d)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .logo span em{color:var(--teal)}}
+html[data-theme="dark"] .logo span em{color:var(--teal)}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.lang-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.theme-btn{width:48px;height:48px;flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font-size:1.25rem;line-height:1;display:grid;place-items:center;padding:0}
+.theme-btn:hover{background:var(--surface2)}
+body,header,.card,.plan,.step,details,.example,.lang-btn,.theme-btn,.burger,.mobile-menu,.audience span,.langs span,.trust-badges span,.road div{transition:background-color .25s,border-color .25s,color .25s}
+@media(max-width:1080px){.nav nav a{padding:10px 8px;font-size:.95rem}}
+.burger{display:none;width:48px;height:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 11px;flex-direction:column;justify-content:center;gap:5px}
+.burger span{display:block;height:3px;border-radius:99px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:100%;inset-inline:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 45px rgba(11,18,38,.18);padding:10px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.mobile-menu.open{display:block}
+.mobile-menu a.mm-link{display:flex;align-items:center;gap:12px;text-decoration:none;padding:13px 6px;border-bottom:1px solid var(--line);min-height:56px}
+.mobile-menu a.mm-link:last-of-type{border-bottom:0}
+.mm-link b{display:block;font-size:1.05rem}
+.mm-link small{display:block;color:var(--muted);font-size:.88rem}
+.mm-link .mm-arrow{margin-inline-start:auto;color:var(--teal-d);font-weight:800}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .mm-link .mm-arrow{color:var(--teal)}}
+html[data-theme="dark"] .mm-link .mm-arrow{color:var(--teal)}
+[dir="rtl"] .mm-arrow{transform:scaleX(-1)}
+.mobile-menu .btn{width:100%;margin-top:14px;font-size:1.05rem;padding:15px 24px}
+@media(max-width:820px){.nav{gap:10px;padding-inline:14px}.nav nav{display:none}.nav .btn{display:none}.logo{font-size:1.02rem}.lang-btn{margin-inline-start:auto;padding:8px 12px}.theme-btn{width:44px;height:44px;font-size:1.15rem}.burger{display:flex}}
+/* moving ticker strip */
+.ticker{background:linear-gradient(90deg,var(--navy2),#063f37);color:#eafffa;overflow:hidden;padding:11px 0;direction:ltr}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 30s linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;flex:none}
+.ticker-item{white-space:nowrap;font-weight:600;font-size:.95rem;padding:0 8px}
+.ticker-dot{color:var(--amber);font-weight:800;padding:0 4px}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.ticker-group[aria-hidden="true"]{display:none}}
+/* real-life examples */
+.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:900px){.examples{grid-template-columns:1fr}}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.example .ex-tag{align-self:flex-start;background:var(--chip);color:var(--teal-d);font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 14px;margin-bottom:14px;font-family:"Sora","IBM Plex Sans Arabic",sans-serif}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .example .ex-tag{color:var(--teal)}}
+html[data-theme="dark"] .example .ex-tag{color:var(--teal)}
+.example h3{font-size:1.2rem}
+.ex-before{background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.95rem}
+.ex-label{font-size:.82rem;font-weight:800;color:var(--muted);margin:14px 0 6px}
+.ex-after{border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex:1}
+.ex-after ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ex-after li{padding-inline-start:26px;position:relative}
+.ex-after li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--teal-d);font-weight:800}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .ex-after li::before{color:var(--teal)}}
+html[data-theme="dark"] .ex-after li::before{color:var(--teal)}
+.example .btn{margin-top:18px;align-self:flex-start}
+.examples-note{color:var(--muted);font-size:.92rem;margin-top:20px;text-align:center}
+/* trust & privacy */
+.honest-box{background:var(--navy);color:#dbe4f7;border-radius:var(--radius);padding:28px 30px;margin-bottom:24px}
+.honest-box h3{color:#fff}
+.honest-box p{margin:0;max-width:62em}
+.honest-box b{color:#2ee6c8}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.trust-grid{grid-template-columns:1fr}}
+.trust-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.trust-badges span{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700}
+.trust-badges b{color:var(--teal-d)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .trust-badges b{color:var(--teal)}}
+html[data-theme="dark"] .trust-badges b{color:var(--teal)}
+/* sticky mobile try-free bar */
+.mobile-cta{display:none}
+@media(max-width:820px){
+  .mobile-cta{display:flex;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-cta .btn{flex:1;padding:14px 10px}
+  body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(108,92,231,.28),transparent 60%),radial-gradient(800px 460px at 8% 0%,rgba(0,179,155,.25),transparent 60%),var(--navy);color:#eef2ff;padding:64px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:600;margin-bottom:20px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+.hero h1{font-family:"Sora","IBM Plex Sans Arabic",sans-serif;font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800}
+.hero h1 .grad{background:linear-gradient(90deg,#2ee6c8,#8f7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#b9c4de;font-size:1.12rem;max-width:34em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;color:#93a3c4;font-size:.92rem}
+.trust b{color:#fff}
+/* product mock */
+.mock{background:#fff;color:#0b1226;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.4);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid #e6ebf5;background:#f8faff}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock-bar small{margin-inline-start:auto;color:#7a87a3;font-weight:600}
+.mock-tabs{display:flex;gap:8px;padding:16px 18px 0;flex-wrap:wrap}
+.mock-tabs button{border:1.5px solid #dde4f0;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:#55627d}
+.mock-tabs button[aria-selected="true"]{background:#0b1226;color:#fff;border-color:#0b1226}
+.mock-body{padding:18px}
+.mock-input{background:#f4f6fb;border:1px dashed #c4cfe4;border-radius:14px;padding:14px 16px;color:#3c4a68;font-size:.95rem}
+.mock-arrow{text-align:center;color:#00b39b;font-size:1.3rem;padding:6px 0}
+.mock-out{border:1px solid #e6ebf5;border-radius:14px;padding:14px 16px}
+.mock-out h4{margin:0 0 8px;font-size:.95rem}
+.mock-out ul{margin:0;padding-inline-start:20px;color:#3c4a68;font-size:.94rem}
+.flag{display:inline-block;background:#fff3d6;color:#8a5b00;border-radius:8px;padding:2px 10px;font-weight:700;font-size:.85rem;margin-top:10px}
+.flag.ok{background:#e6f7f3;color:#007a69}
+/* sections */
+section{padding:72px 0}
+.sec-head{max-width:44em;margin-bottom:38px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.audience{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:26px 0 0}
+.audience span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:600;color:var(--muted)}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}#privacyCards{grid-template-columns:1fr!important}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.card .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.card .icon svg{width:28px;height:28px}
+.ic-teal{background:var(--chip);color:var(--teal-d)} .ic-violet{background:#ece9ff;color:var(--violet)} .ic-amber{background:#fff3d6;color:#9a6500}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .ic-violet{background:#241d52}html:not([data-theme="light"]) .ic-amber{background:#3d2c05;color:var(--amber)}}
+html[data-theme="dark"] .ic-violet{background:#241d52}html[data-theme="dark"] .ic-amber{background:#3d2c05;color:var(--amber)}
+.card h3{font-size:1.3rem;font-family:"Sora","IBM Plex Sans Arabic",sans-serif}
+.card>p{color:var(--muted)}
+.card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.card li{padding-inline-start:28px;position:relative;color:var(--ink)}
+.card li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--teal-d);font-weight:800}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .card li::before{color:var(--teal)}}
+html[data-theme="dark"] .card li::before{color:var(--teal)}
+.note{margin-top:22px;background:#fff8e6;border:1px solid #f2d98c;color:#6d4d00;border-radius:14px;padding:14px 18px;font-size:.95rem}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .note{background:#2e2305;border-color:#6d5510;color:#ffd97a}}
+html[data-theme="dark"] .note{background:#2e2305;border-color:#6d5510;color:#ffd97a}
+/* demo */
+.demo{background:var(--navy);color:#eef2ff;border-radius:32px;padding:44px}
+@media(max-width:640px){.demo{padding:26px 20px;border-radius:24px}}
+.demo h2{color:#fff}
+.demo .sec-head p{color:#a7b3cf}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mode-tabs button{border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#dbe4f7;border-radius:999px;padding:9px 18px;font-weight:700}
+.mode-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#04231d}
+textarea{width:100%;min-height:190px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;padding:16px;font:inherit;resize:vertical}
+textarea::placeholder{color:#8fa0c2}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-outline-light{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.result{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;min-height:320px}
+.result h4{margin:18px 0 6px;color:#2ee6c8;font-size:.98rem}
+.result h4:first-child{margin-top:0}
+.result ul{margin:0;padding-inline-start:20px;color:#dbe4f7}
+.result p{color:#dbe4f7}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stat{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 14px;font-size:.9rem}
+.stat b{color:#fff}
+.risk{background:#3a1420;border:1px solid #7c2740;color:#ffb3c2;border-radius:12px;padding:12px 16px;margin-top:14px}
+.safe{background:#0d2e2a;border:1px solid #14665a;color:#9fe8da;border-radius:12px;padding:12px 16px;margin-top:14px}
+.demo-disclaimer{color:#8fa0c2;font-size:.88rem;margin-top:18px}
+/* steps + langs */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .num{font-family:"Sora",sans-serif;font-size:2.2rem;font-weight:800;color:var(--teal);line-height:1}
+.step p{color:var(--muted);margin:0}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.langs span{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 20px;font-weight:700}
+.langs span.soon{color:var(--muted);border-style:dashed;font-weight:500}
+/* pricing */
+.toggle-row{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:34px;font-weight:700}
+.switch{position:relative;width:60px;height:34px;border-radius:999px;border:0;background:var(--surface2);border:1.5px solid var(--line);padding:0;min-height:34px}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:var(--teal);transition:transform .2s}
+.switch[aria-checked="true"]::after{transform:translateX(-26px)}
+[dir="ltr"] .switch[aria-checked="true"]::after{transform:translateX(26px)}
+.save-badge{background:var(--chip);color:var(--teal-d);border-radius:999px;padding:3px 12px;font-size:.85rem}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .save-badge{color:var(--teal)}}
+html[data-theme="dark"] .save-badge{color:var(--teal)}
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+@media(max-width:1020px){.prices{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.prices{grid-template-columns:1fr}}
+.plan{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.plan.popular{border-color:var(--teal);box-shadow:0 20px 45px rgba(0,179,155,.22);position:relative}
+.pop-tag{position:absolute;top:-14px;inset-inline-start:24px;background:var(--teal);color:#04231d;font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 14px}
+.plan h3{font-size:1.1rem}
+.price{font-family:"Sora",sans-serif;font-size:2.4rem;font-weight:800;line-height:1.1}
+.price small{font-size:.95rem;color:var(--muted);font-weight:600}
+.plan .desc{color:var(--muted);font-size:.95rem}
+.plan ul{list-style:none;padding:0;margin:14px 0 24px;display:grid;gap:9px;flex:1}
+.plan li{padding-inline-start:26px;position:relative}
+.plan li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--teal-d);font-weight:800}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .plan li::before{color:var(--teal)}}
+html[data-theme="dark"] .plan li::before{color:var(--teal)}
+.plan .btn{width:100%}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:1020px){.road{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.road{grid-template-columns:repeat(2,1fr)}}
+.road div{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:20px;text-align:center}
+.road b{display:block;font-family:"Sora","IBM Plex Sans Arabic",sans-serif}
+.road span{color:var(--muted);font-size:.88rem}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 22px}
+summary{font-weight:700;cursor:pointer;padding:16px 0;min-height:44px}
+details p{color:var(--muted)}
+/* cta + footer */
+.cta{background:linear-gradient(135deg,var(--teal),var(--violet));border-radius:32px;color:#fff;text-align:center;padding:56px 28px}
+.cta h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.cta p{color:rgba(255,255,255,.88);max-width:36em;margin-inline:auto}
+.cta .btn{background:#fff;color:#0b1226}
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.93rem}
+.foot{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{text-decoration:none;padding:8px 2px;min-height:36px;display:inline-flex;align-items:center}
+.disclaimer{margin-top:22px;font-size:.86rem;max-width:70em}
+/* 3-bar menu: visible on every screen size */
+.burger{display:flex;flex:none}
+@media(min-width:821px){
+  .nav nav a{padding:10px 7px;font-size:.93rem}
+  .mobile-menu{inset-inline:auto;inset-inline-end:20px;width:400px;border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px}
+}
+/* hero layers: seasonal decor behind content + vertical moving strip */
+.hero{position:relative}
+.hero .wrap{position:relative;z-index:2}
+.season-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.season-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.5);color:#ffd97a;padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:700;margin-inline-start:8px;margin-bottom:20px;vertical-align:top}
+.snowflake{position:absolute;top:-4%;color:#fff;animation:snowFall linear infinite;will-change:transform}
+@keyframes snowFall{to{transform:translateY(112vh) translateX(24px) rotate(300deg)}}
+.lantern{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 4.5s ease-in-out infinite alternate}
+.lantern i{width:2px;height:64px;background:rgba(255,217,122,.65)}
+.lantern b{width:44px;height:58px;background:radial-gradient(circle at 50% 42%,#ffe9a8,#ffb020 62%,#c77d00);clip-path:polygon(32% 0,68% 0,92% 22%,100% 55%,82% 88%,62% 100%,38% 100%,18% 88%,0 55%,8% 22%);box-shadow:0 0 34px rgba(255,176,32,.75)}
+.lantern::after{content:"";width:3px;height:20px;background:rgba(255,217,122,.8);border-radius:99px;margin-top:2px}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.crescent{position:absolute;width:58px;height:58px;border-radius:50%;box-shadow:16px 6px 0 0 #ffd97a;transform:rotate(-24deg)}
+.kahk{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff3d6 2.2px,transparent 2.6px) 0 0/13px 13px,radial-gradient(circle at 38% 34%,#f2c879,#c98d3d 72%);border:3px solid rgba(255,243,214,.55);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.sheep{position:absolute;bottom:14px;opacity:.95;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.vrail{position:absolute;top:0;bottom:0;inset-inline-end:12px;z-index:1;overflow:hidden;writing-mode:vertical-rl;opacity:.5;pointer-events:none}
+.vrail-track{display:flex;height:max-content;animation:vrailMove 26s linear infinite}
+.vrail span{white-space:nowrap;font-weight:800;letter-spacing:.22em;font-size:.82rem;color:#9fe8da;padding:14px 0;font-family:"Sora","IBM Plex Sans Arabic",sans-serif}
+.vrail span.dot-sep{color:var(--amber);padding:0}
+@keyframes vrailMove{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-width:1180px){.vrail{display:none}}
+@media(prefers-reduced-motion:reduce){.snowflake,.lantern,.vrail-track{animation:none}.snowflake{display:none}}
+/* 30-second trial in the hero */
+.trial{margin-top:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:20px;backdrop-filter:blur(8px)}
+.trial-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.trial-head h2{font-size:1.18rem;color:#fff;margin:0}
+.trial-head p{color:#a7b3cf;font-size:.9rem;margin:2px 0 0}
+.trial-timer{margin-inline-start:auto;text-align:center;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:6px 16px;min-width:96px}
+.trial-timer b{display:block;font-family:"Sora",sans-serif;font-size:1.65rem;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.trial-timer small{color:#93a3c4;font-size:.72rem;font-weight:700}
+.trial-timer.done{border-color:var(--teal)}
+.trial-timer.done b{color:#2ee6c8}
+.trial-chips{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 14px}
+.trial-chips button{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.05);color:#eef2ff;border-radius:999px;padding:10px 18px;font-weight:700;min-height:46px}
+.trial-chips button:hover{border-color:#2ee6c8}
+.trial-chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04231d}
+.trial-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.trial-steps span{font-size:.82rem;font-weight:700;color:#8fa0c2;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;transition:all .3s}
+.trial-steps span.on{color:#04231d;background:#2ee6c8;border-color:#2ee6c8}
+.trial-result{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;min-height:118px;color:#dbe4f7}
+.trial-result .t-before{color:#a7b3cf;font-size:.95rem;margin-bottom:10px}
+.trial-result ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.trial-result li{animation:trialIn .45s ease both}
+.trial-result .t-verdict{margin-top:12px;font-weight:800;color:#ffd97a}
+.trial-result .t-verdict.ok{color:#2ee6c8}
+.trial-result .t-done{margin-top:8px;color:#9fe8da;font-weight:700}
+.trial-result a{color:#2ee6c8;font-weight:700}
+@keyframes trialIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.trial-result li{animation:none}}
+/* fictional-example label */
+.ex-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ex-tags .ex-tag{margin-bottom:0}
+.ex-fake{align-self:flex-start;background:#fff3d6;color:#8a5b00;font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 14px}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .ex-fake{background:#3d2c05;color:var(--amber)}}
+html[data-theme="dark"] .ex-fake{background:#3d2c05;color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">✦</span><span>CLEARLY <em>AI</em></span></a>
+    <nav aria-label="Main">
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#examples" data-ar="أمثلة حقيقية" data-en="Real examples">أمثلة حقيقية</a>
+      <a href="#demo" data-ar="جرّب مجاناً" data-en="Try free">جرّب مجاناً</a>
+      <a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+      <a href="#trust" data-ar="الثقة والخصوصية" data-en="Trust & privacy">الثقة والخصوصية</a>
+      <a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي"><span aria-hidden="true">🌙</span></button>
+    <a class="btn btn-primary" href="#demo" data-ar="جرّب مجاناً" data-en="Try free">جرّب مجاناً</a>
+    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mm-link" href="#services"><span><b data-ar="الخدمات" data-en="Services">الخدمات</b><small data-ar="مستندات · وظائف · لغات" data-en="Documents · Jobs · Languages">مستندات · وظائف · لغات</small></span><span class="mm-arrow">→</span></a>
+    <a class="mm-link" href="#examples"><span><b data-ar="أمثلة حقيقية" data-en="Real examples">أمثلة حقيقية</b><small data-ar="مواقف يومية قبل وبعد الشرح" data-en="Everyday situations, before & after">مواقف يومية قبل وبعد الشرح</small></span><span class="mm-arrow">→</span></a>
+    <a class="mm-link" href="#demo"><span><b data-ar="جرّب مجاناً" data-en="Try free">جرّب مجاناً</b><small data-ar="معاينة فورية بدون حساب أو بطاقة" data-en="Instant preview, no account or card">معاينة فورية بدون حساب أو بطاقة</small></span><span class="mm-arrow">→</span></a>
+    <a class="mm-link" href="#pricing"><span><b data-ar="الأسعار" data-en="Pricing">الأسعار</b><small data-ar="تبدأ مجاناً، واشترك عند الحاجة" data-en="Free to start, subscribe when needed">تبدأ مجاناً، واشترك عند الحاجة</small></span><span class="mm-arrow">→</span></a>
+    <a class="mm-link" href="#trust"><span><b data-ar="الثقة والخصوصية" data-en="Trust & privacy">الثقة والخصوصية</b><small data-ar="بياناتك ملكك، ووعودنا واضحة" data-en="Your data is yours, our promises are clear">بياناتك ملكك، ووعودنا واضحة</small></span><span class="mm-arrow">→</span></a>
+    <a class="mm-link" href="#faq"><span><b data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</b><small data-ar="إجابات صريحة قبل ما تبدأ" data-en="Straight answers before you start">إجابات صريحة قبل ما تبدأ</small></span><span class="mm-arrow">→</span></a>
+    <a class="btn btn-primary" href="#demo" data-ar="جرّب مجاناً الآن" data-en="Try free now">جرّب مجاناً الآن</a>
+  </div>
+</header>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="season-layer" id="seasonLayer" aria-hidden="true"></div>
+  <div class="vrail" aria-hidden="true"><div class="vrail-track" id="vrailTrack"></div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i><span data-ar="منصة عالمية متعددة اللغات — قيد الإطلاق" data-en="A global, multilingual platform — launching soon">منصة عالمية متعددة اللغات — قيد الإطلاق</span></span><span class="season-badge" id="seasonBadge" hidden></span>
+      <h1><span data-ar="افهم أي شيء." data-en="Understand Anything.">افهم أي شيء.</span><br><span class="grad" data-ar="واعرف كيف تتصرف." data-en="Take Action.">واعرف كيف تتصرف.</span></h1>
+      <p class="sub" data-ar="عقد مش فاهمه؟ إعلان وظيفة شاكك فيه؟ رسالة بلغة أجنبية؟ CLEARLY AI يشرح لك المستندات والوظائف واللغات بلغة بسيطة، ويحوّلها لخطوات عملية واضحة تقدر تنفذها فوراً."
+         data-en="A contract you don't understand? A job post that looks suspicious? A message in a foreign language? CLEARLY AI explains documents, jobs and languages in plain words — and turns them into clear next steps you can act on.">عقد مش فاهمه؟ إعلان وظيفة شاكك فيه؟ رسالة بلغة أجنبية؟ CLEARLY AI يشرح لك المستندات والوظائف واللغات بلغة بسيطة، ويحوّلها لخطوات عملية واضحة تقدر تنفذها فوراً.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo" data-ar="جرّب مجاناً الآن" data-en="Try free now">جرّب مجاناً الآن</a>
+        <a class="btn btn-ghost" href="#examples" data-ar="شوف أمثلة حقيقية" data-en="See real examples">شوف أمثلة حقيقية</a>
+      </div>
+      <div class="trust">
+        <span><b data-ar="مجاني للبداية" data-en="Free to start">مجاني للبداية</b> · <span data-ar="بدون بطاقة" data-en="no card needed">بدون بطاقة</span></span>
+        <span><b>5</b> <span data-ar="لغات عند الإطلاق" data-en="languages at launch">لغات عند الإطلاق</span></span>
+        <span><b data-ar="خصوصيتك أولاً" data-en="Privacy first">خصوصيتك أولاً</b></span>
+      </div>
+      <!-- 30-second trial -->
+      <div class="trial" id="trial">
+        <div class="trial-head">
+          <div>
+            <h2 data-ar="⏱ جرّب بنفسك في 30 ثانية" data-en="⏱ Try it yourself in 30 seconds">⏱ جرّب بنفسك في 30 ثانية</h2>
+            <p data-ar="اختر مثالاً وهمياً، وهنشرحه لك قبل ما العداد يخلص." data-en="Pick a fictional example — we will explain it before the timer runs out.">اختر مثالاً وهمياً، وهنشرحه لك قبل ما العداد يخلص.</p>
+          </div>
+          <div class="trial-timer" id="trialTimer"><b id="trialClock">30.0</b><small data-ar="ثانية" data-en="seconds">ثانية</small></div>
+        </div>
+        <div class="trial-chips" id="trialChips">
+          <button type="button" data-trial="contract" aria-pressed="false" data-ar="📄 عقد إيجار وهمي" data-en="📄 Fictional lease">📄 عقد إيجار وهمي</button>
+          <button type="button" data-trial="job" aria-pressed="false" data-ar="💼 إعلان وظيفة وهمي" data-en="💼 Fictional job post">💼 إعلان وظيفة وهمي</button>
+          <button type="button" data-trial="email" aria-pressed="false" data-ar="✉️ إيميل رسمي وهمي" data-en="✉️ Fictional formal email">✉️ إيميل رسمي وهمي</button>
+        </div>
+        <div class="trial-steps" id="trialSteps">
+          <span data-step="1" data-ar="1 · نقرأ النص" data-en="1 · We read it">1 · نقرأ النص</span>
+          <span data-step="2" data-ar="2 · نطلّع المهم" data-en="2 · We extract what matters">2 · نطلّع المهم</span>
+          <span data-step="3" data-ar="3 · نشرح ونقول خطوتك" data-en="3 · We explain & give your step">3 · نشرح ونقول خطوتك</span>
+        </div>
+        <div class="trial-result" id="trialResult" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="mock" aria-label="CLEARLY AI preview">
+      <div class="mock-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>clearly.ai</small></div>
+      <div class="mock-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-mock="doc">Document AI</button>
+        <button role="tab" aria-selected="false" data-mock="job">Job AI</button>
+        <button role="tab" aria-selected="false" data-mock="lang">Language AI</button>
+      </div>
+      <div class="mock-body" id="mockBody"></div>
+    </div>
+  </div>
+  <div class="wrap audience">
+    <span data-ar="🎓 طلاب" data-en="🎓 Students">🎓 طلاب</span>
+    <span data-ar="💼 باحثون عن عمل" data-en="💼 Job seekers">💼 باحثون عن عمل</span>
+    <span data-ar="🧑‍💻 مستقلون" data-en="🧑‍💻 Freelancers">🧑‍💻 مستقلون</span>
+    <span data-ar="✈️ مسافرون" data-en="✈️ Travelers">✈️ مسافرون</span>
+    <span data-ar="🏪 مشروعات صغيرة" data-en="🏪 Small businesses">🏪 مشروعات صغيرة</span>
+    <span data-ar="🌍 أي شخص يتعامل بلغة أجنبية" data-en="🌍 Anyone dealing with a foreign language">🌍 أي شخص يتعامل بلغة أجنبية</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="ثلاث خدمات أساسية، من أول يوم" data-en="Three core services, from day one">ثلاث خدمات أساسية، من أول يوم</h2>
+      <p data-ar="بدأنا بالخدمات اللي الناس محتاجاها كل يوم فعلاً، وهنضيف غيرها بعد ما نثبت القيمة ونسمَع من أول مستخدمين." data-en="We start with what people genuinely need every day, and add more only after proving value with our first users.">بدأنا بالخدمات اللي الناس محتاجاها كل يوم فعلاً، وهنضيف غيرها بعد ما نثبت القيمة ونسمَع من أول مستخدمين.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+        <h3>Document AI</h3>
+        <p data-ar="ارفع أي مستند وافهمه في دقائق بدل ساعات من الحيرة." data-en="Upload any document and understand it in minutes, not hours of confusion.">ارفع أي مستند وافهمه في دقائق بدل ساعات من الحيرة.</p>
+        <ul>
+          <li data-ar="رفع PDF وWord وصور" data-en="Upload PDF, Word and images">رفع PDF وWord وصور</li>
+          <li data-ar="شرح بلغة بسيطة وتلخيص العقود" data-en="Plain-language explanation & contract summaries">شرح بلغة بسيطة وتلخيص العقود</li>
+          <li data-ar="توضيح الالتزامات والبنود المهمة" data-en="Key obligations and clauses highlighted">توضيح الالتزامات والبنود المهمة</li>
+          <li data-ar="استخراج التواريخ والمبالغ والمواعيد" data-en="Dates, amounts and deadlines extracted">استخراج التواريخ والمبالغ والمواعيد</li>
+          <li data-ar="المستندات المطلوبة والخطوات التالية" data-en="Required documents & next steps">المستندات المطلوبة والخطوات التالية</li>
+          <li data-ar="ترجمة المستندات" data-en="Document translation">ترجمة المستندات</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icon ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Job AI</h3>
+        <p data-ar="افهم إعلان الوظيفة قبل ما تقدّم، واكتشف علامات الاحتيال بدري." data-en="Understand a job post before you apply — and spot scam signals early.">افهم إعلان الوظيفة قبل ما تقدّم، واكتشف علامات الاحتيال بدري.</p>
+        <ul>
+          <li data-ar="شرح طبيعة الوظيفة والمهارات المطلوبة" data-en="Role and required skills explained">شرح طبيعة الوظيفة والمهارات المطلوبة</li>
+          <li data-ar="تحليل الراتب والمميزات عند توفرها" data-en="Salary & benefits analysis when stated">تحليل الراتب والمميزات عند توفرها</li>
+          <li data-ar="اكتشاف مؤشرات الوظائف الوهمية" data-en="Fake-job and scam indicators">اكتشاف مؤشرات الوظائف الوهمية</li>
+          <li data-ar="تحسين السيرة الذاتية CV" data-en="CV improvement suggestions">تحسين السيرة الذاتية CV</li>
+          <li data-ar="خطاب تقديم جاهز للتعديل" data-en="Tailored cover letter draft">خطاب تقديم جاهز للتعديل</li>
+          <li data-ar="استعداد ذكي للمقابلات" data-en="Smart interview preparation">استعداد ذكي للمقابلات</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icon ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Language AI</h3>
+        <p data-ar="ترجمة تفهم المعنى والمقصود، مش كلمات منفصلة عن سياقها." data-en="Translation that understands meaning and intent, not isolated words.">ترجمة تفهم المعنى والمقصود، مش كلمات منفصلة عن سياقها.</p>
+        <ul>
+          <li data-ar="ترجمة النصوص والمستندات والرسائل" data-en="Translate texts, documents & messages">ترجمة النصوص والمستندات والرسائل</li>
+          <li data-ar="شرح المعاني والمصطلحات الصعبة" data-en="Difficult terms explained in context">شرح المعاني والمصطلحات الصعبة</li>
+          <li data-ar="تبسيط النصوص المعقدة" data-en="Simplify complex writing">تبسيط النصوص المعقدة</li>
+          <li data-ar="تحويل الأسلوب: رسمي أو بسيط" data-en="Rephrase: formal or simple tone">تحويل الأسلوب: رسمي أو بسيط</li>
+          <li data-ar="محادثات متعددة اللغات" data-en="Multilingual conversations">محادثات متعددة اللغات</li>
+          <li data-ar="رسائل مهنية وشخصية" data-en="Professional & personal messages">رسائل مهنية وشخصية</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note" data-ar="⚠️ تنبيه مهم: شرح CLEARLY AI يساعدك على الفهم واتخاذ خطوة أولى صحيحة، لكنه ليس بديلاً عن استشارة قانونية أو طبية أو مالية متخصصة، ولا نقدم أي ضمانات من هذا النوع."
+       data-en="⚠️ Important: CLEARLY AI helps you understand and take a sound first step. It is not a substitute for professional legal, medical or financial advice, and we make no such guarantees.">⚠️ تنبيه مهم: شرح CLEARLY AI يساعدك على الفهم واتخاذ خطوة أولى صحيحة، لكنه ليس بديلاً عن استشارة قانونية أو طبية أو مالية متخصصة، ولا نقدم أي ضمانات من هذا النوع.</p>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="أمثلة من مواقف حقيقية" data-en="Examples from real-life situations">أمثلة من مواقف حقيقية</h2>
+      <p data-ar="دي المواقف اللي بتحصل كل يوم: نص محيّر قدامك، ومحتاج تفهمه وتتصرف صح. شوف الفرق بين النص قبل الشرح والنتيجة بعده، وجرّب مثالاً مشابهاً بنفسك."
+         data-en="These are the situations that happen every day: a confusing text in front of you, and you need to understand it and act correctly. See the difference between the raw text and the explained result — then try a similar example yourself.">دي المواقف اللي بتحصل كل يوم: نص محيّر قدامك، ومحتاج تفهمه وتتصرف صح. شوف الفرق بين النص قبل الشرح والنتيجة بعده، وجرّب مثالاً مشابهاً بنفسك.</p>
+    </div>
+    <div class="examples" id="examplesGrid"></div>
+    <p class="examples-note" data-ar="كل الأمثلة دي وهمية وتوضيحية من مواقف يومية شائعة — لا ننشر قصص مستخدمين أو أرقام نجاح قبل حدوثها فعلاً."
+       data-en="All of these are fictional, illustrative examples of common everyday situations — we do not publish user stories or success numbers before they actually happen.">كل الأمثلة دي وهمية وتوضيحية من مواقف يومية شائعة — لا ننشر قصص مستخدمين أو أرقام نجاح قبل حدوثها فعلاً.</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo">
+      <div class="sec-head">
+        <h2 data-ar="جرّب مجاناً بنفسك دلوقتي" data-en="Try it free yourself, right now">جرّب مجاناً بنفسك دلوقتي</h2>
+        <p data-ar="الصق نص عقد أو إعلان وظيفة أو رسالة، وشوف شكل النتيجة: ملخص، نقاط مهمة، تواريخ ومبالغ مستخرجة، وخطوات تالية." data-en="Paste a contract, a job post or a message, and see the shape of the result: a summary, key points, extracted dates and amounts, and next steps.">الصق نص عقد أو إعلان وظيفة أو رسالة، وشوف شكل النتيجة: ملخص، نقاط مهمة، تواريخ ومبالغ مستخرجة، وخطوات تالية.</p>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <div class="mode-tabs" role="tablist" id="modeTabs">
+            <button role="tab" aria-selected="true" data-mode="doc">Document AI</button>
+            <button role="tab" aria-selected="false" data-mode="job">Job AI</button>
+            <button role="tab" aria-selected="false" data-mode="lang">Language AI</button>
+          </div>
+          <textarea id="demoText" aria-label="Text to analyze"></textarea>
+          <div class="demo-actions">
+            <button class="btn btn-primary" id="analyzeBtn" data-ar="حلّل النص" data-en="Analyze text">حلّل النص</button>
+            <button class="btn btn-outline-light" id="sampleBtn" data-ar="جرّب مثالاً جاهزاً" data-en="Load a sample">جرّب مثالاً جاهزاً</button>
+            <button class="btn btn-outline-light" id="clearBtn" data-ar="مسح" data-en="Clear">مسح</button>
+          </div>
+          <p class="demo-disclaimer" data-ar="هذه معاينة تجريبية تعمل بقواعد بسيطة داخل متصفحك فقط — نصك لا يغادر جهازك. النسخة الكاملة تستخدم نماذج ذكاء اصطناعي لشرح أعمق وترجمة كاملة."
+             data-en="This is a rule-based preview running entirely in your browser — your text never leaves your device. The full product uses AI models for deeper explanations and full translation.">هذه معاينة تجريبية تعمل بقواعد بسيطة داخل متصفحك فقط — نصك لا يغادر جهازك. النسخة الكاملة تستخدم نماذج ذكاء اصطناعي لشرح أعمق وترجمة كاملة.</p>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW + LANGUAGES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="إزاي بيشتغل؟" data-en="How it works">إزاي بيشتغل؟</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3 data-ar="ارفع أو الصق" data-en="Upload or paste">ارفع أو الصق</h3><p data-ar="مستند، إعلان وظيفة، أو نص بلغة أجنبية — من الموبايل أو الكمبيوتر." data-en="A document, a job post, or foreign-language text — from phone or computer.">مستند، إعلان وظيفة، أو نص بلغة أجنبية — من الموبايل أو الكمبيوتر.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-ar="افهم بوضوح" data-en="Understand clearly">افهم بوضوح</h3><p data-ar="شرح بسيط بلغتك، مع إبراز الالتزامات والمواعيد وعلامات الخطر." data-en="A plain explanation in your language, with obligations, deadlines and warning signs highlighted.">شرح بسيط بلغتك، مع إبراز الالتزامات والمواعيد وعلامات الخطر.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-ar="تصرّف بثقة" data-en="Act with confidence">تصرّف بثقة</h3><p data-ar="قائمة خطوات عملية: إيه تعمل، وإيه تجهّز، وإيه تتجنّب." data-en="A practical checklist: what to do, what to prepare, and what to avoid.">قائمة خطوات عملية: إيه تعمل، وإيه تجهّز، وإيه تتجنّب.</p></div>
+    </div>
+    <div style="margin-top:56px">
+      <h3 style="font-size:1.4rem" data-ar="لغات الإطلاق" data-en="Launch languages">لغات الإطلاق</h3>
+      <div class="langs">
+        <span>English</span><span>العربية</span><span>Français</span><span>Español</span><span>Deutsch</span>
+        <span class="soon">Português · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+        <span class="soon">Italiano · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+        <span class="soon">Türkçe · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+        <span class="soon">中文 · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+        <span class="soon">日本語 · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+        <span class="soon">हिन्दी · <span data-ar="قريباً" data-en="soon">قريباً</span></span>
+      </div>
+      <p style="color:var(--muted);margin-top:14px" data-ar="الواجهة والنتائج تتكيف مع لغتك، مع دعم كامل للكتابة من اليمين لليسار للعربية." data-en="The interface and results adapt to your language, with full right-to-left support for Arabic.">الواجهة والنتائج تتكيف مع لغتك، مع دعم كامل للكتابة من اليمين لليسار للعربية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--surface2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-inline:auto;text-align:center">
+      <h2 data-ar="أسعار بسيطة، تبدأ مجاناً" data-en="Simple pricing, free to start">أسعار بسيطة، تبدأ مجاناً</h2>
+      <p data-ar="نظام Freemium: جرّب الخدمات الأساسية مجاناً، واشترك فقط لما تحتاج حدوداً أعلى وخصائص متقدمة." data-en="Freemium: try the core services free, and subscribe only when you need higher limits and advanced features.">نظام Freemium: جرّب الخدمات الأساسية مجاناً، واشترك فقط لما تحتاج حدوداً أعلى وخصائص متقدمة.</p>
+    </div>
+    <div class="toggle-row">
+      <span data-ar="شهري" data-en="Monthly">شهري</span>
+      <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Yearly billing"></button>
+      <span data-ar="سنوي" data-en="Yearly">سنوي</span>
+      <span class="save-badge" data-ar="وفّر شهرين" data-en="2 months free">وفّر شهرين</span>
+    </div>
+    <div class="prices" id="prices"></div>
+    <p style="text-align:center;color:var(--muted);margin-top:26px;font-size:.92rem" data-ar="أسعار إطلاق مقترحة — تُثبَّت نهائياً قبل تفعيل أي دفع، بعد دراسة تكلفة الذكاء الاصطناعي واستعداد العملاء. لن يُخصم منك شيء قبل إعلان الأسعار النهائية بوضوح."
+       data-en="Proposed launch pricing — finalized before any billing is enabled, after studying AI costs and willingness to pay. Nothing will ever be charged before final prices are clearly announced.">أسعار إطلاق مقترحة — تُثبَّت نهائياً قبل تفعيل أي دفع، بعد دراسة تكلفة الذكاء الاصطناعي واستعداد العملاء. لن يُخصم منك شيء قبل إعلان الأسعار النهائية بوضوح.</p>
+  </div>
+</section>
+
+<!-- ROADMAP + PRIVACY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="وإيه اللي جاي بعد كده؟" data-en="What's coming next?">وإيه اللي جاي بعد كده؟</h2>
+      <p data-ar="خدمات مخططة بعد نجاح النسخة الأولى — لا نعلن عن خدمة قبل ما تكون جاهزة فعلاً." data-en="Planned services after the first version proves itself — we never announce a service before it truly exists.">خدمات مخططة بعد نجاح النسخة الأولى — لا نعلن عن خدمة قبل ما تكون جاهزة فعلاً.</p>
+    </div>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<!-- TRUST & PRIVACY -->
+<section id="trust" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-ar="الثقة والخصوصية من أول يوم" data-en="Trust & privacy from day one">الثقة والخصوصية من أول يوم</h2>
+      <p data-ar="هتسلّمنا عقودك ورسائلك وبيانات شغلك، فمن حقك تعرف بالضبط إيه اللي بيحصل لها — وإيه اللي عمره ما هيحصل."
+         data-en="You will trust us with your contracts, messages and work data, so you have the right to know exactly what happens to them — and what will never happen.">هتسلّمنا عقودك ورسائلك وبيانات شغلك، فمن حقك تعرف بالضبط إيه اللي بيحصل لها — وإيه اللي عمره ما هيحصل.</p>
+    </div>
+    <div class="honest-box">
+      <h3 data-ar="أين نحن الآن، بصراحة" data-en="Where we are now, honestly">أين نحن الآن، بصراحة</h3>
+      <p data-ar="دي نسخة معاينة للإطلاق التجريبي. المعاينة اللي في الصفحة دي تعمل داخل متصفحك فقط، ونصك لا يغادر جهازك ولا يُحفظ عندنا. لا حساب ولا بطاقة دفع للتجربة، والأسعار المعروضة مقترحة ولن يُخصم منك شيء قبل إعلانها نهائياً بوضوح. الخدمات الكاملة بالذكاء الاصطناعي تُفتح تدريجياً لأول مستخدمين، ولا نعلن عن خدمة قبل ما تكون جاهزة فعلاً."
+         data-en="This is a beta-launch preview. The preview on this page runs entirely in your browser: your text never leaves your device and is not stored by us. No account and no payment card are needed to try it, displayed prices are proposals, and nothing will be charged before final prices are clearly announced. Full AI services open gradually to early users, and we never announce a service before it truly exists.">دي نسخة معاينة للإطلاق التجريبي. المعاينة اللي في الصفحة دي تعمل داخل متصفحك فقط، ونصك لا يغادر جهازك ولا يُحفظ عندنا. لا حساب ولا بطاقة دفع للتجربة، والأسعار المعروضة مقترحة ولن يُخصم منك شيء قبل إعلانها نهائياً بوضوح. الخدمات الكاملة بالذكاء الاصطناعي تُفتح تدريجياً لأول مستخدمين، ولا نعلن عن خدمة قبل ما تكون جاهزة فعلاً.</p>
+    </div>
+    <div class="trust-grid">
+      <article class="card">
+        <h3 data-ar="بياناتك ملكك" data-en="Your data is yours">بياناتك ملكك</h3>
+        <ul>
+          <li data-ar="لا نستخدم مستنداتك لتدريب النماذج دون موافقة واضحة وصريحة" data-en="Your documents never train models without clear, explicit consent">لا نستخدم مستنداتك لتدريب النماذج دون موافقة واضحة وصريحة</li>
+          <li data-ar="مدة احتفاظ محددة للملفات، وحذف حسابك وبياناتك في أي وقت" data-en="Defined file retention; delete your account and data anytime">مدة احتفاظ محددة للملفات، وحذف حسابك وبياناتك في أي وقت</li>
+          <li data-ar="سجل عملياتك يُحفظ بموافقتك فقط" data-en="Your history is saved only with your consent">سجل عملياتك يُحفظ بموافقتك فقط</li>
+          <li data-ar="لا نبيع بياناتك ولا نشاركها للإعلانات" data-en="We never sell your data or share it for advertising">لا نبيع بياناتك ولا نشاركها للإعلانات</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 data-ar="أمان واضح" data-en="Clear security">أمان واضح</h3>
+        <ul>
+          <li data-ar="اتصالات مشفرة وحماية للحسابات والملفات المرفوعة" data-en="Encrypted connections; protected accounts and uploaded files">اتصالات مشفرة وحماية للحسابات والملفات المرفوعة</li>
+          <li data-ar="صلاحيات وصول محددة، ومراقبة لمحاولات الدخول غير الطبيعية" data-en="Scoped access permissions and monitoring of unusual sign-ins">صلاحيات وصول محددة، ومراقبة لمحاولات الدخول غير الطبيعية</li>
+          <li data-ar="استعادة آمنة لكلمة المرور وخيارات دخول آمنة إضافية" data-en="Secure password recovery and extra safe sign-in options">استعادة آمنة لكلمة المرور وخيارات دخول آمنة إضافية</li>
+          <li data-ar="التزام بقوانين حماية البيانات في الأسواق المستهدفة" data-en="Compliance with data-protection laws in target markets">التزام بقوانين حماية البيانات في الأسواق المستهدفة</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 data-ar="وعود لا نكسرها" data-en="Promises we keep">وعود لا نكسرها</h3>
+        <ul>
+          <li data-ar="التجربة المجانية بدون بطاقة، والاشتراك اختياري دائماً" data-en="Free trial with no card; subscribing is always optional">التجربة المجانية بدون بطاقة، والاشتراك اختياري دائماً</li>
+          <li data-ar="لا خصم قبل إعلان الأسعار النهائية بوضوح" data-en="No charge before final prices are clearly announced">لا خصم قبل إعلان الأسعار النهائية بوضوح</li>
+          <li data-ar="لا إجابات مؤكدة من معلومات غير موثوقة" data-en="No confident answers from unreliable information">لا إجابات مؤكدة من معلومات غير موثوقة</li>
+          <li data-ar="لا ضمانات قانونية أو مالية أو طبية غير مبررة" data-en="No unjustified legal, financial or medical guarantees">لا ضمانات قانونية أو مالية أو طبية غير مبررة</li>
+        </ul>
+      </article>
+    </div>
+    <div class="trust-badges">
+      <span><b>✓</b> <span data-ar="بدون بطاقة للتجربة" data-en="No card to try">بدون بطاقة للتجربة</span></span>
+      <span><b>✓</b> <span data-ar="نص المعاينة لا يغادر جهازك" data-en="Preview text stays on your device">نص المعاينة لا يغادر جهازك</span></span>
+      <span><b>✓</b> <span data-ar="حذف بياناتك في أي وقت" data-en="Delete your data anytime">حذف بياناتك في أي وقت</span></span>
+      <span><b>✓</b> <span data-ar="عربي وإنجليزي" data-en="Arabic & English">عربي وإنجليزي</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" style="margin-inline:auto;text-align:center"><h2 data-ar="الأسئلة الشائعة" data-en="Frequently asked questions">الأسئلة الشائعة</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2 data-ar="جاهز تفهم أي شيء؟" data-en="Ready to understand anything?">جاهز تفهم أي شيء؟</h2>
+      <p data-ar="ابدأ بالمعاينة المجانية دلوقتي، وخليك من أول 100 مستخدم في الإطلاق التجريبي." data-en="Start with the free preview now, and be among the first 100 users in the beta launch.">ابدأ بالمعاينة المجانية دلوقتي، وخليك من أول 100 مستخدم في الإطلاق التجريبي.</p>
+      <a class="btn" href="#demo" data-ar="جرّب مجاناً الآن" data-en="Try free now">جرّب مجاناً الآن</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top"><span class="logo-mark">✦</span><span>CLEARLY <em>AI</em></span></a>
+      <nav>
+        <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+        <a href="#examples" data-ar="أمثلة حقيقية" data-en="Real examples">أمثلة حقيقية</a>
+        <a href="#demo" data-ar="جرّب مجاناً" data-en="Try free">جرّب مجاناً</a>
+        <a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+        <a href="#trust" data-ar="الثقة والخصوصية" data-en="Trust & privacy">الثقة والخصوصية</a>
+        <a href="#faq" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+      </nav>
+    </div>
+    <p class="disclaimer" data-ar="CLEARLY AI — Understand Anything. Take Action. المحتوى والشروحات المقدمة لأغراض الفهم والمساعدة العامة فقط، وليست استشارة قانونية أو طبية أو مالية، ولا تحل محل مختص مؤهل. تحقق دائماً من القرارات المهمة مع جهة مختصة. الخدمات والأسعار المعروضة ضمن خطة الإطلاق وقد تتغير قبل الإطلاق الرسمي."
+       data-en="CLEARLY AI — Understand Anything. Take Action. Content and explanations are for general understanding and assistance only; they are not legal, medical or financial advice and do not replace a qualified professional. Always verify important decisions with a specialist. Services and prices shown are part of the launch plan and may change before official release.">CLEARLY AI — Understand Anything. Take Action. المحتوى والشروحات المقدمة لأغراض الفهم والمساعدة العامة فقط، وليست استشارة قانونية أو طبية أو مالية، ولا تحل محل مختص مؤهل. تحقق دائماً من القرارات المهمة مع جهة مختصة. الخدمات والأسعار المعروضة ضمن خطة الإطلاق وقد تتغير قبل الإطلاق الرسمي.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-primary" href="#demo" data-ar="جرّب مجاناً" data-en="Try free">جرّب مجاناً</a>
+  <a class="btn btn-ghost" href="#examples" data-ar="أمثلة حقيقية" data-en="Real examples">أمثلة حقيقية</a>
+</div>
+
+<script>
+var lang = 'ar';
+var T = {
+  ar:{perMonth:'/ شهر',perYear:'/ سنة',billedYearly:'تُدفع سنوياً',free:'مجاني',choose:'ابدأ مجاناً',choosePaid:'اشترك عند الإطلاق',popular:'الأكثر اختياراً',
+      summary:'الملخص',keyPoints:'النقاط المهمة',extracted:'تواريخ ومبالغ مستخرجة',nextSteps:'الخطوات التالية المقترحة',
+      words:'كلمة',sentences:'جملة',readTime:'دقيقة قراءة تقريباً',detected:'اللغة المكتشفة',arabic:'العربية',english:'الإنجليزية',mixed:'مختلطة',
+      noExtract:'لم نجد تواريخ أو مبالغ واضحة في هذا النص.',empty:'الصق نصاً أو جرّب مثالاً جاهزاً، ثم اضغط «حلّل النص» لترى النتيجة هنا.',
+      riskTitle:'⚠️ علامات خطر محتملة في إعلان الوظيفة:',safeJob:'✓ لم نجد علامات احتيال شائعة في هذا النص — لكن تحقق دائماً من الشركة عبر قنواتها الرسمية قبل إرسال أي بيانات أو أموال.',
+      placeholder:'الصق النص هنا… عقد، إعلان وظيفة، أو رسالة بلغة أجنبية.'},
+  en:{perMonth:'/ month',perYear:'/ year',billedYearly:'billed yearly',free:'Free',choose:'Start free',choosePaid:'Subscribe at launch',popular:'Most popular',
+      summary:'Summary',keyPoints:'Key points',extracted:'Extracted dates & amounts',nextSteps:'Suggested next steps',
+      words:'words',sentences:'sentences',readTime:'min read approx.',detected:'Detected language',arabic:'Arabic',english:'English',mixed:'Mixed',
+      noExtract:'No clear dates or amounts found in this text.',empty:'Paste a text or load a sample, then press “Analyze text” to see the result here.',
+      riskTitle:'⚠️ Possible warning signs in this job post:',safeJob:'✓ No common scam signals found in this text — still, always verify the company through its official channels before sending any data or money.',
+      placeholder:'Paste your text here… a contract, a job post, or a foreign-language message.'}
+};
+
+/* ---------- hero mock ---------- */
+var MOCK = {
+  doc:{ar:{input:'«يلتزم المستأجر بسداد مبلغ 12,000 جنيه شهرياً قبل يوم 5 من كل شهر، ومدة العقد سنة تبدأ من 1 مارس 2027…»',
+        title:'الشرح البسيط',items:['إيجار شهري: 12,000 جنيه، آخر موعد للدفع يوم 5','مدة العقد: سنة من 1 مارس 2027','خطوتك التالية: راجع بند الإخلاء والتأمين قبل التوقيع'],flag:'⏰ موعد مهم: 5 من كل شهر',ok:false},
+       en:{input:'“The tenant shall pay EGP 12,000 monthly before the 5th of each month. The lease runs one year from 1 March 2027…”',
+        title:'Plain explanation',items:['Monthly rent: EGP 12,000, due by the 5th','Lease term: one year from 1 March 2027','Next step: review the eviction & deposit clauses before signing'],flag:'⏰ Key deadline: the 5th of each month',ok:false}},
+  job:{ar:{input:'«وظيفة عن بُعد براتب 3,000$ أسبوعياً بدون خبرة! تواصل واتساب فقط وادفع رسوم التسجيل أولاً…»',
+        title:'تحليل الوظيفة',items:['راتب مرتفع جداً بدون خبرة: علامة خطر','طلب دفع رسوم قبل التوظيف: علامة خطر','تواصل عبر واتساب فقط بدون موقع رسمي'],flag:'⚠️ احتمال احتيال مرتفع — لا تدفع أي رسوم',ok:false},
+       en:{input:'“Remote job, $3,000/week, no experience needed! WhatsApp only — pay the registration fee first…”',
+        title:'Job analysis',items:['Very high pay with no experience: red flag','Upfront registration fee: red flag','WhatsApp-only contact, no official website'],flag:'⚠️ High scam risk — never pay a fee',ok:false}},
+  lang:{ar:{input:'“Please find attached the invoice. Payment is due within 14 days of the invoice date.”',
+        title:'الترجمة والشرح',items:['«مرفق الفاتورة. الدفع مستحق خلال 14 يوماً من تاريخ الفاتورة.»','due within = مستحق خلال مهلة','خطوتك التالية: حدّد موعد الدفع في تقويمك'],flag:'✓ أسلوب رسمي مهذب',ok:true},
+       en:{input:'«يرجى العلم بأن آخر موعد لتقديم المستندات هو يوم الخميس المقبل.»',
+        title:'Translation & explanation',items:['“Please note: the deadline for submitting documents is next Thursday.”','يرجى العلم بأن = please note that (formal)','Next step: prepare your documents before Thursday'],flag:'✓ Formal, polite tone',ok:true}}
+};
+var mockMode='doc';
+function renderMock(){
+  var m=MOCK[mockMode][lang];
+  document.getElementById('mockBody').innerHTML =
+    '<div class="mock-input">'+m.input+'</div><div class="mock-arrow">↓</div>'+
+    '<div class="mock-out"><h4>'+m.title+'</h4><ul>'+m.items.map(function(i){return '<li>'+i+'</li>'}).join('')+
+    '</ul><span class="flag'+(m.ok?' ok':'')+'">'+m.flag+'</span></div>';
+}
+document.querySelectorAll('[data-mock]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('[data-mock]').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true'); mockMode=b.getAttribute('data-mock'); renderMock();
+  });
+});
+
+/* ---------- pricing ---------- */
+var PLANS=[
+ {name:{ar:'المجانية',en:'Free'},monthly:0,desc:{ar:'جرّب الخدمات الأساسية واكتشف القيمة.',en:'Try the core services and discover the value.'},
+  feats:{ar:['عدد محدود من العمليات شهرياً','تجربة Document وJob وLanguage','حدود مناسبة لحجم الملفات','بدون بطاقة دفع'],en:['Limited monthly operations','Try Document, Job & Language AI','Fair file-size limits','No payment card needed']}},
+ {name:{ar:'الأساسية',en:'Starter'},monthly:9,desc:{ar:'للاستخدام الشخصي المنتظم.',en:'For regular personal use.'},
+  feats:{ar:['عمليات أكثر بكثير','تحليل مستندات إضافي','سجل عمليات موسّع','ترجمة متقدمة'],en:['Many more operations','Extra document analysis','Extended history','Advanced translation']}},
+ {name:{ar:'الاحترافية',en:'Pro'},monthly:19,popular:true,desc:{ar:'للمستقلين والمهنيين كثيري الاستخدام.',en:'For freelancers and heavy professional use.'},
+  feats:{ar:['حدود استخدام عالية','خصائص متقدمة وأدوات إضافية','أولوية في المعالجة عند توفرها','دعم أسرع'],en:['High usage limits','Advanced features & extra tools','Priority processing when available','Faster support']}},
+ {name:{ar:'الشركات',en:'Business'},monthly:49,desc:{ar:'لفرق العمل والمؤسسات.',en:'For teams and organizations.'},
+  feats:{ar:['حسابات متعددة وإدارة فرق','أدوات مؤسسية','حدود استخدام مخصصة','فواتير واشتراكات للشركات'],en:['Multiple seats & team management','Enterprise tools','Custom usage limits','Company billing & invoices']}}
+];
+var yearly=false;
+function renderPlans(){
+  var t=T[lang];
+  document.getElementById('prices').innerHTML=PLANS.map(function(p){
+    var price = p.monthly===0 ? '$0' : '$'+(yearly? p.monthly*10 : p.monthly);
+    var per = p.monthly===0 ? '' : '<small> '+(yearly? t.perYear : t.perMonth)+'</small>';
+    var note = (yearly&&p.monthly>0)? '<div style="color:var(--muted);font-size:.88rem">≈ $'+(p.monthly*10/12).toFixed(2)+' '+t.perMonth+'</div>':'';
+    return '<article class="plan'+(p.popular?' popular':'')+'">'+(p.popular?'<span class="pop-tag">'+t.popular+'</span>':'')+
+      '<h3>'+p.name[lang]+'</h3><div class="price">'+price+per+'</div>'+note+
+      '<p class="desc">'+p.desc[lang]+'</p><ul>'+p.feats[lang].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>'+
+      '<a class="btn '+(p.popular?'btn-primary':'btn-ghost')+'" href="#demo">'+(p.monthly===0?t.choose:t.choosePaid)+'</a></article>';
+  }).join('');
+}
+document.getElementById('billingSwitch').addEventListener('click',function(){
+  yearly=!yearly; this.setAttribute('aria-checked',String(yearly)); renderPlans();
+});
+
+/* ---------- roadmap & faq ---------- */
+var ROAD=[['Tech AI',{ar:'حل المشكلات التقنية',en:'Tech problem solving'}],['Scam Detector',{ar:'كشف الاحتيال الإلكتروني',en:'Online scam detection'}],
+ ['Travel Assistant',{ar:'مساعد السفر',en:'Travel assistant'}],['Learning Assistant',{ar:'تبسيط التعليم',en:'Learning made simple'}],
+ ['Business Assistant',{ar:'للمشروعات الصغيرة',en:'For small businesses'}],['Form Assistant',{ar:'تعبئة النماذج',en:'Form filling help'}],
+ ['Personal AI',{ar:'مساعد شخصي',en:'Personal assistant'}],['Image Understanding',{ar:'فهم الصور',en:'Image understanding'}],
+ ['Voice Assistant',{ar:'أسئلة صوتية',en:'Voice questions'}],['Smart Search',{ar:'بحث في مصادر موثوقة',en:'Trusted-source search'}]];
+function renderRoad(){
+  document.getElementById('road').innerHTML=ROAD.map(function(r){
+    return '<div><b>'+r[0]+'</b><span>'+r[1][lang]+' · '+(lang==='ar'?'قريباً':'soon')+'</span></div>';
+  }).join('');
+}
+var FAQ=[
+ {q:{ar:'هل أحتاج بطاقة دفع أو حساب للتجربة المجانية؟',en:'Do I need a payment card or account for the free trial?'},a:{ar:'لا. المعاينة في هذه الصفحة تعمل فوراً داخل متصفحك، بدون حساب وبدون بطاقة، ونصك لا يغادر جهازك. عند إطلاق الخدمة الكاملة تبقى الخطة المجانية بدون بطاقة، والاشتراك اختياري لمن يحتاج حدوداً أعلى.',en:'No. The preview on this page works instantly in your browser, with no account and no card, and your text never leaves your device. When the full service launches, the free plan stays card-free and subscribing is optional for higher limits.'}},
+ {q:{ar:'هل الخدمة مجانية فعلاً؟',en:'Is it really free to start?'},a:{ar:'نعم. الخطة المجانية تتيح تجربة الخدمات الأساسية بعدد محدود من العمليات وبدون بطاقة دفع. الاشتراك اختياري لمن يحتاج حدوداً أعلى.',en:'Yes. The free plan lets you try the core services with a limited number of operations and no payment card. Subscribing is optional for higher limits.'}},
+ {q:{ar:'هل الشرح يغني عن المحامي أو المختص؟',en:'Does the explanation replace a lawyer or specialist?'},a:{ar:'لا. الشرح يساعدك على فهم الصورة العامة والبنود المهمة واتخاذ خطوة أولى، لكنه ليس استشارة قانونية أو طبية أو مالية، ولا نقدم ضمانات من هذا النوع. القرارات المهمة راجعها مع مختص مؤهل.',en:'No. Explanations help you grasp the big picture, key clauses and a sound first step, but they are not legal, medical or financial advice, and we make no such guarantees. Verify important decisions with a qualified professional.'}},
+ {q:{ar:'إيه اللي بيحصل لملفاتي وبياناتي؟',en:'What happens to my files and data?'},a:{ar:'الاتصالات مشفرة، والملفات محمية، ومدة الاحتفاظ محددة، ويمكنك حذف بياناتك في أي وقت. لا نستخدم مستنداتك لتدريب النماذج دون موافقة واضحة وصريحة منك.',en:'Connections are encrypted, files are protected with a defined retention period, and you can delete your data anytime. Your documents are never used to train models without your clear, explicit consent.'}},
+ {q:{ar:'إمتى هيتوفر تطبيق الموبايل؟',en:'When will the mobile app arrive?'},a:{ar:'نبدأ بموقع متوافق تماماً مع الموبايل. بعد إثبات نجاح النسخة الأولى وسماع أول مستخدمين، نطوّر تطبيق Android وiOS بتسجيل موحد ومزامنة ورفع بالكاميرا وأسئلة صوتية.',en:'We start with a fully mobile-friendly website. After the first version proves itself with early users, we will build Android and iOS apps with unified sign-in, sync, camera upload and voice questions.'}},
+ {q:{ar:'هل الأسعار المعروضة نهائية؟',en:'Are the displayed prices final?'},a:{ar:'هي أسعار إطلاق مقترحة. تُثبَّت نهائياً قبل تفعيل أي دفع، بعد دراسة تكلفة الذكاء الاصطناعي والمنافسين واستعداد العملاء للدفع، وتُعلن بوضوح قبل أي خصم.',en:'They are proposed launch prices. Final pricing is set before any billing is enabled — after studying AI costs, competitors and willingness to pay — and announced clearly before any charge.'}}
+];
+function renderFaq(){
+  document.getElementById('faqList').innerHTML=FAQ.map(function(f){
+    return '<details><summary>'+f.q[lang]+'</summary><p>'+f.a[lang]+'</p></details>';
+  }).join('');
+}
+
+/* ---------- demo analyzer (on-device preview) ---------- */
+var mode='doc';
+var SAMPLES={
+ doc:{ar:'عقد إيجار شقة سكنية. يلتزم المستأجر بسداد مبلغ 12,000 جنيه شهرياً قبل يوم 5 من كل شهر. مدة العقد سنة واحدة تبدأ من 1 مارس 2027 وتنتهي في 28 فبراير 2028. يدفع المستأجر تأميناً قدره 24,000 جنيه عند التوقيع. يجب إخطار المؤجر قبل الإخلاء بمدة 60 يوماً على الأقل.',
+      en:'Residential lease agreement. The tenant shall pay EGP 12,000 per month before the 5th of each month. The lease term is one year starting 1 March 2027 and ending 28 February 2028. A deposit of EGP 24,000 is due at signing. The tenant must give at least 60 days notice before vacating.'},
+ job:{ar:'مطلوب موظف خدمة عملاء عن بُعد براتب 3,000 دولار أسبوعياً بدون أي خبرة. التواصل واتساب فقط. ادفع رسوم تسجيل 50 دولاراً أولاً عبر تحويل سريع لبدء العمل فوراً. لا توجد مقابلة، ابدأ اليوم!',
+      en:'Remote customer support job, $3,000 per week, no experience needed. Contact via WhatsApp only. Pay a $50 registration fee first by wire transfer to start immediately. No interview — start today!'},
+ lang:{ar:'Please find attached the invoice for services rendered in December. Payment is due within 14 days of the invoice date. Kindly confirm receipt of this email at your earliest convenience.',
+       en:'يرجى العلم بأن آخر موعد لتقديم المستندات المطلوبة هو يوم الخميس المقبل، ولن يُنظر في أي طلبات تصل بعد هذا الموعد. نشكركم على حسن تعاونكم.'}
+};
+var SCAM=[[/pay.*fee|registration fee|رسوم تسجيل|ادفع.*رسوم/i,{ar:'طلب دفع رسوم قبل بدء العمل',en:'Asked to pay a fee before starting'}],
+ [/wire transfer|gift card|تحويل سريع|بطاقات هدايا/i,{ar:'طلب تحويل سريع أو بطاقات هدايا',en:'Wire transfer / gift-card payment requested'}],
+ [/whatsapp only|واتساب فقط|telegram only|تليجرام فقط/i,{ar:'تواصل عبر قناة واحدة غير رسمية فقط',en:'Contact only via an unofficial channel'}],
+ [/no experience|بدون.*خبرة|بدون أي خبرة/i,{ar:'راتب مرتفع «بدون خبرة»',en:'High pay with “no experience”'}],
+ [/no interview|لا توجد مقابلة|بدون مقابلة/i,{ar:'توظيف بدون مقابلة',en:'Hiring with no interview'}],
+ [/crypto|bitcoin|عملات رقمية|بيتكوين/i,{ar:'دفع أو تعامل بالعملات الرقمية',en:'Crypto payment involved'}],
+ [/urgent|immediately|فوراً|عاجل/i,{ar:'ضغط واستعجال غير معتاد',en:'Unusual urgency pressure'}]];
+var NEXT={
+ doc:{ar:['راجع البنود المهمة والالتزامات قبل أي توقيع','سجّل المواعيد والمبالغ المستخرجة في تقويمك','جهّز المستندات المطلوبة المذكورة في النص','لو البند غامض أو المبلغ كبير، اعرضه على مختص قبل الالتزام'],
+      en:['Review key clauses and obligations before signing anything','Add the extracted dates and amounts to your calendar','Prepare any required documents mentioned in the text','If a clause is unclear or the amount is large, have a specialist review it first']},
+ job:{ar:['تحقق من الشركة عبر موقعها الرسمي وقنواتها المعروفة','لا تدفع أي رسوم توظيف أو تسجيل أبداً','لا ترسل بيانات بنكية أو صور بطاقة قبل عقد رسمي','جهّز سيرتك الذاتية بما يناسب المهارات المطلوبة'],
+      en:['Verify the company via its official website and known channels','Never pay recruitment or registration fees','Do not send bank details or ID photos before a formal contract','Tailor your CV to the required skills']},
+ lang:{ar:['في النسخة الكاملة: ترجمة كاملة مع شرح المصطلحات','حدّد الأسلوب المطلوب للرد: رسمي أو بسيط','انتبه للمواعيد والأرقام في النص الأصلي قبل الرد'],
+       en:['In the full version: complete translation with term explanations','Choose your reply tone: formal or simple','Check dates and numbers in the original before replying']}
+};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function analyze(){
+  var text=document.getElementById('demoText').value.trim(), t=T[lang], out=document.getElementById('result');
+  if(!text){out.innerHTML='<p>'+t.empty+'</p>';return;}
+  var sentences=text.split(/(?<=[.!؟?。])\s+|\n+/).map(function(s){return s.trim()}).filter(Boolean);
+  var words=text.split(/\s+/).filter(Boolean).length;
+  var arChars=(text.match(/[\u0600-\u06FF]/g)||[]).length, laChars=(text.match(/[A-Za-z]/g)||[]).length;
+  var detected = arChars>20&&laChars>20? t.mixed : (arChars>laChars? t.arabic : t.english);
+  var summary=sentences.slice(0,2).join(' ');
+  if(summary.length>320) summary=summary.slice(0,320)+'…';
+  var key=sentences.filter(function(s){return /\d|يجب|يلتزم|مطلوب|آخر موعد|must|shall|required|deadline|due/i.test(s)}).slice(0,4);
+  if(!key.length) key=sentences.slice(0,3);
+  var dates=text.match(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b|\b\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b|يوم\s+\d{1,2}\s+من كل شهر|قبل يوم\s+\d{1,2}/gi)||[];
+  var amounts=text.match(/[\d,]+(?:\.\d+)?\s*(?:جنيه|دولار|ريال|درهم|يورو|EGP|USD|SAR|AED|EUR|\$|€|£)|\$\s*[\d,]+(?:\.\d+)?/gi)||[];
+  var extracted=dates.concat(amounts).filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,8);
+  var html='<div class="stats"><span class="stat"><b>'+words+'</b> '+t.words+'</span><span class="stat"><b>'+sentences.length+'</b> '+t.sentences+'</span>'+
+    '<span class="stat"><b>'+Math.max(1,Math.round(words/180))+'</b> '+t.readTime+'</span><span class="stat">'+t.detected+': <b>'+detected+'</b></span></div>'+
+    '<h4>'+t.summary+'</h4><p>'+esc(summary)+'</p>'+
+    '<h4>'+t.keyPoints+'</h4><ul>'+key.map(function(s){return '<li>'+esc(s.length>220?s.slice(0,220)+'…':s)+'</li>'}).join('')+'</ul>'+
+    '<h4>'+t.extracted+'</h4>'+(extracted.length?'<ul>'+extracted.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>':'<p>'+t.noExtract+'</p>');
+  if(mode==='job'){
+    var risks=SCAM.filter(function(r){return r[0].test(text)}).map(function(r){return r[1][lang]});
+    html+= risks.length? '<div class="risk"><b>'+t.riskTitle+'</b><ul>'+risks.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>'
+                        : '<div class="safe">'+t.safeJob+'</div>';
+  }
+  html+='<h4>'+t.nextSteps+'</h4><ul>'+NEXT[mode][lang].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+  out.innerHTML=html;
+}
+document.querySelectorAll('#modeTabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#modeTabs button').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true'); mode=b.getAttribute('data-mode');
+  });
+});
+document.getElementById('analyzeBtn').addEventListener('click',analyze);
+document.getElementById('sampleBtn').addEventListener('click',function(){
+  document.getElementById('demoText').value=SAMPLES[mode][lang]; analyze();
+});
+document.getElementById('clearBtn').addEventListener('click',function(){
+  document.getElementById('demoText').value='';
+  document.getElementById('result').innerHTML='<p>'+T[lang].empty+'</p>';
+});
+
+/* ---------- moving ticker ---------- */
+var TICKER={
+ ar:['Document AI — افهم أي مستند','Job AI — اكتشف الوظائف الوهمية','Language AI — ترجمة تفهم المعنى','جرّب مجاناً بدون بطاقة','عقد إيجار؟ افهم بنوده قبل التوقيع','رسالة رسمية بلغة أجنبية؟ اشرحها بلغتك','خصوصيتك أولاً — بياناتك ملكك','عربي · English · Français · Español · Deutsch'],
+ en:['Document AI — understand any document','Job AI — spot fake job posts','Language AI — translation that gets the meaning','Try free, no card needed','A lease? Understand its clauses before signing','An official letter in a foreign language? Explained in yours','Privacy first — your data is yours','Arabic · English · Français · Español · Deutsch']};
+function renderTicker(){
+  var group=TICKER[lang].map(function(i){return '<span class="ticker-item">'+i+'</span><span class="ticker-dot">✦</span>'}).join('');
+  document.getElementById('tickerTrack').innerHTML=
+    '<div class="ticker-group">'+group+'</div><div class="ticker-group" aria-hidden="true">'+group+'</div>';
+}
+
+/* ---------- real-life examples ---------- */
+var EXAMPLES=[
+ {tag:'Document AI',mode:'doc',
+  title:{ar:'عقد إيجار قبل التوقيع',en:'A lease, before signing'},
+  before:{ar:'«يلتزم المستأجر بسداد مبلغ 12,000 جنيه شهرياً قبل يوم 5 من كل شهر، ومدة العقد سنة تبدأ من 1 مارس 2027، مع تأمين 24,000 جنيه وإخطار قبل الإخلاء بـ 60 يوماً…»',
+          en:'“The tenant shall pay EGP 12,000 monthly before the 5th of each month. The lease runs one year from 1 March 2027, with a EGP 24,000 deposit and 60 days notice before vacating…”'},
+  after:{ar:['إيجار شهري 12,000 جنيه، آخر موعد للدفع يوم 5 من كل شهر','تأمين 24,000 جنيه عند التوقيع، والعقد سنة من 1 مارس 2027','خطوتك: راجع بند الإخلاء واسترداد التأمين قبل ما توقّع'],
+         en:['Monthly rent EGP 12,000, due by the 5th of each month','Deposit EGP 24,000 at signing; one-year term from 1 March 2027','Your step: review the eviction and deposit-refund clauses before signing']}},
+ {tag:'Job AI',mode:'job',
+  title:{ar:'إعلان وظيفة شكله مغري',en:'A job post that looks too good'},
+  before:{ar:'«وظيفة عن بُعد براتب 3,000 دولار أسبوعياً بدون خبرة! التواصل واتساب فقط، وادفع رسوم تسجيل 50 دولاراً أولاً لبدء العمل فوراً…»',
+          en:'“Remote job, $3,000 per week, no experience needed! WhatsApp only — pay a $50 registration fee first to start immediately…”'},
+  after:{ar:['راتب مرتفع جداً بدون خبرة: علامة خطر','طلب رسوم قبل التوظيف وتحويل سريع: علامة خطر','خطوتك: لا تدفع أي رسوم، وتحقق من الشركة عبر موقعها الرسمي'],
+         en:['Very high pay with no experience: red flag','Upfront fee and wire transfer: red flag','Your step: never pay a fee; verify the company on its official website']}},
+ {tag:'Language AI',mode:'lang',
+  title:{ar:'إيميل رسمي بالإنجليزية',en:'A formal email in English'},
+  before:{ar:'“Please find attached the invoice. Payment is due within 14 days of the invoice date. Kindly confirm receipt.”',
+          en:'«يرجى العلم بأن آخر موعد لتقديم المستندات هو يوم الخميس المقبل، ولن يُنظر في أي طلبات تصل بعد هذا الموعد.»'},
+  after:{ar:['الترجمة: «مرفق الفاتورة، والدفع مستحق خلال 14 يوماً من تاريخها، ويُرجى تأكيد الاستلام.»','due within = مستحق خلال مهلة محددة','خطوتك: أكّد الاستلام وحدّد موعد الدفع في تقويمك'],
+         en:['Translation: “Please note the deadline for submitting documents is next Thursday; late applications will not be considered.”','يرجى العلم بأن = please note that (formal)','Your step: prepare your documents before Thursday']}},
+ {tag:'Document AI',mode:'doc',
+  title:{ar:'خطاب رسمي بموعد نهائي',en:'An official letter with a deadline'},
+  before:{ar:'«يرجى استكمال المستندات المطلوبة وتقديمها قبل يوم 20 ديسمبر 2026، علماً بأن التأخير قد يؤدي إلى إلغاء الطلب دون إشعار آخر…»',
+          en:'“Please complete and submit the required documents before 20 December 2026. Late submission may result in cancellation of your application without further notice…”'},
+  after:{ar:['المطلوب: استكمال المستندات وتقديمها قبل 20 ديسمبر 2026','الخطر: التأخير قد يلغي طلبك نهائياً','خطوتك: جهّز المستندات الناقصة هذا الأسبوع ولا تنتظر آخر يوم'],
+         en:['Required: complete and submit documents before 20 December 2026','Risk: missing the date may cancel your application','Your step: prepare the missing documents this week, do not wait']}},
+ {tag:'Document AI',mode:'doc',
+  title:{ar:'عقد عمل حر (فريلانس)',en:'A freelance contract'},
+  before:{ar:'«يُسدد المقابل خلال 45 يوماً من اعتماد التسليم، وتنتقل جميع حقوق الملكية الفكرية للعميل عند السداد الكامل، ويحق للعميل طلب تعديلات غير محدودة…»',
+          en:'“Payment is due 45 days after delivery approval. All intellectual-property rights transfer to the client upon full payment. The client may request unlimited revisions…”'},
+  after:{ar:['فلوسك بعد 45 يوم من اعتماد الشغل، مش عند التسليم','حقوق الشغل تنتقل للعميل بعد السداد الكامل فقط','خطوتك: حدّد عدد التعديلات وموعد اعتماد واضح قبل ما تبدأ'],
+         en:['You get paid 45 days after approval, not on delivery','Rights transfer only after full payment','Your step: cap the revisions and set a clear approval deadline before starting']}},
+ {tag:'Job AI',mode:'job',
+  title:{ar:'إعلان وظيفة سليم',en:'A legitimate-looking job post'},
+  before:{ar:'«شركة تقنية تطلب مصمم واجهات بخبرة سنتين. التقديم عبر موقع الشركة الرسمي، والراتب يُحدد حسب الخبرة، والمقابلات على مرحلتين خلال أسبوعين…»',
+          en:'“A tech company seeks a UI designer with 2 years of experience. Apply via the official company website. Salary based on experience; two interview rounds within two weeks…”'},
+  after:{ar:['تقديم عبر موقع رسمي ومقابلات معلنة: علامات صحية','لا رسوم ولا تحويلات ولا ضغط واستعجال','خطوتك: قدّم من الموقع الرسمي وجهّز أعمالك بما يناسب الوصف'],
+         en:['Official website application and stated interviews: healthy signs','No fees, no wire transfers, no urgency pressure','Your step: apply on the official site and tailor your portfolio to the description']}}
+];
+function renderExamples(){
+  var beforeLabel=lang==='ar'?'النص المحيّر':'The confusing text';
+  var afterLabel=lang==='ar'?'بعد الشرح — وخطوتك التالية':'After the explanation — and your next step';
+  var btnLabel=lang==='ar'?'جرّب مثالاً مشابهاً مجاناً':'Try a similar example free';
+  var fakeLabel=lang==='ar'?'مثال وهمي':'Fictional example';
+  document.getElementById('examplesGrid').innerHTML=EXAMPLES.map(function(ex,i){
+    return '<article class="example"><div class="ex-tags"><span class="ex-tag">'+ex.tag+'</span><span class="ex-fake">'+fakeLabel+'</span></div><h3>'+ex.title[lang]+'</h3>'+
+      '<div class="ex-label">'+beforeLabel+'</div><div class="ex-before">'+ex.before[lang]+'</div>'+
+      '<div class="ex-label">'+afterLabel+'</div><div class="ex-after"><ul>'+
+      ex.after[lang].map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></div>'+
+      '<button class="btn btn-primary" data-example="'+i+'">'+btnLabel+'</button></article>';
+  }).join('');
+}
+document.getElementById('examplesGrid').addEventListener('click',function(e){
+  var btn=e.target.closest('[data-example]'); if(!btn) return;
+  var ex=EXAMPLES[Number(btn.getAttribute('data-example'))];
+  mode=ex.mode;
+  document.querySelectorAll('#modeTabs button').forEach(function(x){
+    x.setAttribute('aria-selected',String(x.getAttribute('data-mode')===mode));
+  });
+  document.getElementById('demoText').value=SAMPLES[mode][lang];
+  analyze();
+  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- vertical moving strip (bottom to top) ---------- */
+(function(){
+  var words=['افهم','UNDERSTAND','قرّر','DECIDE','تصرّف','ACT','CLEARLY AI'];
+  var group=words.map(function(w){return '<span>'+w+'</span><span class="dot-sep">✦</span>'}).join('');
+  document.getElementById('vrailTrack').innerHTML=group+group;
+})();
+
+/* ---------- seasonal layer: each season only in its own time ----------
+   Ramadan / Eid al-Fitr / Eid al-Adha follow the Hijri calendar;
+   winter snow and New Year follow the Gregorian calendar.
+   Out of season, nothing seasonal is shown. */
+function detectSeason(now){
+  try{
+    var parts=new Intl.DateTimeFormat('en-u-ca-islamic',{month:'numeric',day:'numeric'}).formatToParts(now);
+    var hm=0,hd=0;
+    parts.forEach(function(p){ if(p.type==='month') hm=Number(p.value); if(p.type==='day') hd=Number(p.value); });
+    if(hm===9) return 'ramadan';
+    if(hm===10&&hd<=3) return 'fitr';
+    if(hm===12&&hd>=10&&hd<=13) return 'adha';
+  }catch(e){}
+  var m=now.getMonth(),d=now.getDate();
+  if((m===11&&d===31)||(m===0&&d<=2)) return 'newyear';
+  if(m===11||m===0||m===1) return 'winter';
+  return null;
+}
+var SEASON_TEXT={
+  ramadan:{ar:'☾ رمضان كريم',en:'☾ Ramadan Kareem'},
+  fitr:{ar:'☾ عيد فطر مبارك',en:'☾ Eid al-Fitr Mubarak'},
+  adha:{ar:'☾ عيد أضحى مبارك',en:'☾ Eid al-Adha Mubarak'},
+  newyear:{ar:'✦ عام جديد سعيد',en:'✦ Happy New Year'},
+  winter:{ar:'❄ أجواء شتوية',en:'❄ Winter season'}
+};
+function sheepSVG(size,left){
+  return '<svg class="sheep" style="inset-inline-start:'+left+'" width="'+size+'" height="'+Math.round(size*0.72)+'" viewBox="0 0 120 86" aria-hidden="true">'+
+    '<g stroke="#2b3350" stroke-width="5" stroke-linecap="round"><path d="M38 62v16M78 62v16"/></g>'+
+    '<g fill="#f4f6fb"><circle cx="34" cy="42" r="17"/><circle cx="54" cy="32" r="19"/><circle cx="76" cy="36" r="18"/><circle cx="88" cy="48" r="15"/><circle cx="58" cy="50" r="19"/></g>'+
+    '<ellipse cx="102" cy="40" rx="11" ry="13" fill="#2b3350"/><circle cx="105" cy="37" r="2.4" fill="#fff"/>'+
+    '<ellipse cx="94" cy="30" rx="7" ry="4" fill="#2b3350" transform="rotate(-30 94 30)"/></svg>';
+}
+function renderSeason(){
+  var season=detectSeason(new Date());
+  var badge=document.getElementById('seasonBadge'), layer=document.getElementById('seasonLayer');
+  if(!season){ badge.hidden=true; layer.innerHTML=''; return; }
+  badge.hidden=false; badge.textContent=SEASON_TEXT[season][lang];
+  var html='';
+  if(season==='winter'||season==='newyear'){
+    for(var i=0;i<42;i++){
+      var left=(Math.random()*100).toFixed(1), size=(8+Math.random()*13).toFixed(0),
+          dur=(7+Math.random()*8).toFixed(1), delay=(-Math.random()*14).toFixed(1),
+          op=(0.35+Math.random()*0.6).toFixed(2);
+      html+='<span class="snowflake" style="left:'+left+'%;font-size:'+size+'px;opacity:'+op+
+            ';animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+(i%3?'❄':'•')+'</span>';
+    }
+  }else if(season==='ramadan'){
+    html+='<div class="crescent" style="top:34px;inset-inline-start:5%"></div>'+
+      '<div class="lantern" style="inset-inline-start:12%"><i></i><b></b></div>'+
+      '<div class="lantern" style="inset-inline-end:14%;animation-delay:.7s"><i style="height:92px"></i><b></b></div>'+
+      '<div class="lantern" style="inset-inline-end:5%;animation-delay:1.3s"><i style="height:44px"></i><b style="width:36px;height:48px"></b></div>';
+  }else if(season==='fitr'){
+    html+='<div class="crescent" style="top:34px;inset-inline-start:5%"></div>'+
+      '<div class="kahk" style="top:96px;inset-inline-start:6%"></div>'+
+      '<div class="kahk" style="top:52px;inset-inline-end:7%;width:42px;height:42px"></div>'+
+      '<div class="kahk" style="bottom:36px;inset-inline-end:5%"></div>';
+  }else if(season==='adha'){
+    html+='<div class="crescent" style="top:34px;inset-inline-start:5%"></div>'+sheepSVG(104,'4%')+sheepSVG(70,'15%');
+  }
+  layer.innerHTML=html;
+}
+
+/* ---------- 30-second trial ---------- */
+var TRIAL={
+ contract:{ar:{before:'«يلتزم المستأجر بسداد 12,000 جنيه شهرياً قبل يوم 5 من كل شهر، ومدة العقد سنة من 1 مارس 2027، مع تأمين 24,000 جنيه…»',
+   points:['إيجار شهري 12,000 جنيه — آخر موعد للدفع يوم 5','تأمين 24,000 جنيه عند التوقيع، والعقد سنة كاملة','خطوتك: راجع بند الإخلاء واسترداد التأمين قبل التوقيع'],
+   verdict:'⏰ أهم موعد: يوم 5 من كل شهر',ok:false},
+  en:{before:'“The tenant shall pay EGP 12,000 monthly before the 5th. One-year lease from 1 March 2027, EGP 24,000 deposit…”',
+   points:['Monthly rent EGP 12,000 — due by the 5th','Deposit EGP 24,000 at signing; one full year','Your step: review eviction & deposit-refund clauses before signing'],
+   verdict:'⏰ Key deadline: the 5th of each month',ok:false}},
+ job:{ar:{before:'«وظيفة عن بُعد براتب 3,000 دولار أسبوعياً بدون خبرة! واتساب فقط، وادفع رسوم تسجيل 50 دولاراً أولاً…»',
+   points:['راتب مرتفع جداً بدون خبرة: علامة خطر','طلب رسوم قبل التوظيف: علامة خطر','تواصل واتساب فقط بدون موقع رسمي'],
+   verdict:'⚠️ احتمال احتيال مرتفع — لا تدفع أي رسوم',ok:false},
+  en:{before:'“Remote job, $3,000/week, no experience needed! WhatsApp only — pay a $50 registration fee first…”',
+   points:['Very high pay with no experience: red flag','Upfront registration fee: red flag','WhatsApp-only contact, no official website'],
+   verdict:'⚠️ High scam risk — never pay a fee',ok:false}},
+ email:{ar:{before:'“Please find attached the invoice. Payment is due within 14 days of the invoice date. Kindly confirm receipt.”',
+   points:['الترجمة: مرفق الفاتورة، والدفع مستحق خلال 14 يوماً','due within = مستحق خلال مهلة محددة','خطوتك: أكّد الاستلام وحدّد موعد الدفع في تقويمك'],
+   verdict:'✓ أسلوب رسمي مهذب، بدون علامات خطر',ok:true},
+  en:{before:'«يرجى العلم بأن آخر موعد لتقديم المستندات هو يوم الخميس المقبل.»',
+   points:['Translation: the document deadline is next Thursday','يرجى العلم بأن = please note that (formal)','Your step: prepare your documents before Thursday'],
+   verdict:'✓ Formal, polite tone — no warning signs',ok:true}}
+};
+var trialKey=null,trialStage=0,trialTimers=[],trialClockTimer=null,trialElapsed=0;
+function trialClearTimers(){
+  trialTimers.forEach(clearTimeout); trialTimers=[];
+  if(trialClockTimer){clearInterval(trialClockTimer);trialClockTimer=null;}
+}
+function renderTrial(){
+  var box=document.getElementById('trialResult');
+  document.querySelectorAll('#trialSteps span').forEach(function(s){
+    s.classList.toggle('on',Number(s.getAttribute('data-step'))<=trialStage);
+  });
+  if(!trialKey){
+    box.innerHTML='<p style="margin:0">'+(lang==='ar'
+      ?'اضغط على أي مثال فوق، والعداد هيبدأ — والشرح هيظهر قدامك خطوة خطوة.'
+      :'Tap any example above and the timer starts — the explanation appears step by step.')+'</p>';
+    return;
+  }
+  var t=TRIAL[trialKey][lang];
+  var shown=t.points.slice(0,Math.max(0,trialStage));
+  var html='<div class="t-before">'+t.before+'</div>';
+  if(shown.length) html+='<ul>'+shown.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>';
+  if(trialStage>=3){
+    html+='<div class="t-verdict'+(t.ok?' ok':'')+'">'+t.verdict+'</div>'+
+      '<div class="t-done">'+(lang==='ar'
+        ?'✓ فهمته في '+trialElapsed.toFixed(1)+' ثانية — قبل ما الـ30 يخلصوا بكتير. '
+        :'✓ Understood in '+trialElapsed.toFixed(1)+' seconds — long before the 30 ran out. ')+
+      '<a href="#demo">'+(lang==='ar'?'دلوقتي جرّب نصك انت ↓':'Now try your own text ↓')+'</a></div>';
+  }
+  box.innerHTML=html;
+}
+function startTrial(key){
+  trialClearTimers();
+  trialKey=key; trialStage=0; trialElapsed=0;
+  document.querySelectorAll('#trialChips button').forEach(function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-trial')===key));
+  });
+  var clock=document.getElementById('trialClock'), timerBox=document.getElementById('trialTimer');
+  timerBox.classList.remove('done'); clock.textContent='30.0';
+  renderTrial();
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var started=Date.now();
+  trialClockTimer=setInterval(function(){
+    trialElapsed=(Date.now()-started)/1000;
+    clock.textContent=Math.max(0,30-trialElapsed).toFixed(1);
+  },50);
+  [1,2,3].forEach(function(stage,i){
+    trialTimers.push(setTimeout(function(){
+      trialStage=stage;
+      if(stage===3){
+        trialElapsed=(Date.now()-started)/1000;
+        if(trialClockTimer){clearInterval(trialClockTimer);trialClockTimer=null;}
+        clock.textContent=Math.max(0,30-trialElapsed).toFixed(1);
+        timerBox.classList.add('done');
+      }
+      renderTrial();
+    }, reduced?0:(700+i*850)));
+  });
+}
+document.querySelectorAll('#trialChips button').forEach(function(b){
+  b.addEventListener('click',function(){ startTrial(b.getAttribute('data-trial')); });
+});
+
+/* ---------- mobile menu (3 bars) ---------- */
+var burger=document.getElementById('burgerBtn'), mobileMenu=document.getElementById('mobileMenu');
+function setMenu(open){
+  mobileMenu.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',String(open));
+  burger.setAttribute('aria-label', open ? (lang==='ar'?'إغلاق القائمة':'Close menu') : (lang==='ar'?'فتح القائمة':'Open menu'));
+}
+burger.addEventListener('click',function(){ setMenu(!mobileMenu.classList.contains('open')); });
+mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
+window.addEventListener('resize',function(){ if(window.innerWidth>820) setMenu(false); });
+
+/* ---------- day / night mode toggle ---------- */
+var themeBtn=document.getElementById('themeBtn');
+function currentTheme(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(t) return t;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function updateThemeBtn(){
+  var dark=currentTheme()==='dark';
+  themeBtn.querySelector('span').textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-pressed',String(dark));
+  var label = lang==='ar' ? (dark?'الوضع النهاري':'الوضع الليلي')
+                          : (dark?'Switch to light mode':'Switch to dark mode');
+  themeBtn.setAttribute('aria-label',label);
+  themeBtn.title=label;
+}
+themeBtn.addEventListener('click',function(){
+  document.documentElement.setAttribute('data-theme', currentTheme()==='dark' ? 'light' : 'dark');
+  updateThemeBtn();
+});
+var schemeQuery=window.matchMedia('(prefers-color-scheme: dark)');
+if(schemeQuery.addEventListener) schemeQuery.addEventListener('change',function(){
+  if(!document.documentElement.getAttribute('data-theme')) updateThemeBtn();
+});
+updateThemeBtn();
+
+/* ---------- language toggle ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(function(el){ el.textContent = el.getAttribute('data-'+lang); });
+  document.getElementById('langBtn').textContent = lang==='ar' ? 'EN' : 'عربي';
+  document.getElementById('demoText').placeholder = T[lang].placeholder;
+  renderMock(); renderPlans(); renderRoad(); renderFaq(); renderTicker(); renderExamples();
+  renderSeason(); renderTrial(); updateThemeBtn();
+  setMenu(mobileMenu.classList.contains('open'));
+  if(!document.getElementById('demoText').value.trim())
+    document.getElementById('result').innerHTML='<p>'+T[lang].empty+'</p>';
+}
+document.getElementById('langBtn').addEventListener('click',function(){
+  lang = lang==='ar' ? 'en' : 'ar'; applyLang();
+});
+applyLang();
+</script>
+</body>
+</html>
